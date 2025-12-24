@@ -1,0 +1,15 @@
+Programmet är en enkel stratige som delar arbetet till flera go rutiner för att paralilsera den.
+Detta sker genom att att tilldela varje go rutin en hel sök utrymme genom att dela lengden tecken
+(bokstaver + siffror) och skapa alla möjliga kompinationer. Detta sättet användes i föreläsningen 
+för att efektiv dela arbetet mellan flera go rutiner och se till att arbetet delas jämt mellan dem.
+Detta är mitt andra sätt att lösa upgiften som är mer effektiv gemfört med förra som använde an bestämd
+algoritm som delar arbetet parrallet också men varje go rutin loopar igenom alla möjliga kompinationerav
+längd 5 plus ett fast första tecken som gör dem 6 tecken och ifall rutinen misslyckas så adderas antal 
+worker till workerid vilket ger ett nytt första bokstav och detta upprepas. anledningen jag bytte algoritm 
+var att den nya är stabilare och har bättre prestande och mer jämt fördelat arbets belastning. Enligt 
+benchmark resultat visar det sig vara mest effektiv att använda antal cpy kärnon för att få snabbast resultat
+Min tolkning  till resultat är att när antalet go rutiner matchar cpu kärnon får vi o beroande go rutiner som kör
+tills de löser problemet eller ingen svar hittas med lagom stor arbetsbelastning medan ifall vi har få antal 
+go rutiner så kommer det fortfarande vara parallel men arbetet är store per worker. Att ha för stor antal workor
+leder till för lite arbete per go rutin och att overheaden från att skapa dem och hantera de för stor för att
+göra någon vinst. 
